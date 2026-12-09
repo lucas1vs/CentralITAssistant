@@ -8,7 +8,9 @@ A proposta é centralizar o atendimento e tornar a comunicação entre os colabo
 
 ## Status do projeto
 
-**Concluído.** Todas as etapas planejadas foram implementadas, e a integração com a inteligência artificial foi validada com a API real da Meta Model API.
+**Concluído.** Todas as etapas do escopo do desafio foram implementadas, e a integração com a inteligência artificial foi validada com a API real da Meta Model API.
+
+A conexão com os sistemas da empresa (CITSmart, Outlook/Teams e e-mail corporativo), para que a IA consulte dados, procedimentos e links internos, já estava prevista como etapa da empresa. Ela depende do acesso às APIs e aos ambientes corporativos. A solução está preparada para essas integrações por meio de interfaces na camada Application.
 
 > **Nota:** o código da integração com a IA e os prints dos testes com a API real estão na versão entregue à empresa junto com o projeto. Esta branch mantém a base da solução: cadastro de colaboradores, verificação por e-mail e WhatsApp, persistência e testes automatizados.
 
@@ -22,8 +24,8 @@ A proposta é centralizar o atendimento e tornar a comunicação entre os colabo
 - Implementar autenticação por código de verificação enviado por e-mail corporativo.
 - Integrar um modelo de inteligência artificial para interpretação e geração de respostas.
 - Disponibilizar o atendimento pelo WhatsApp.
-- Consultar procedimentos, FAQs e links oficiais da base de conhecimento (CITSmart).
-- Enviar lembretes automáticos de reuniões e compromissos do Outlook e do Teams.
+- Preparar a consulta a procedimentos, FAQs e links oficiais da base de conhecimento (CITSmart).
+- Preparar o envio de lembretes automáticos de reuniões e compromissos do Outlook e do Teams.
 - Estruturar uma arquitetura escalável para futuras funcionalidades.
 
 ## Arquitetura
@@ -133,15 +135,15 @@ O WhatsApp é o canal de atendimento da Lucia, integrado por meio da Meta WhatsA
 
 ### E-mail corporativo
 
-O e-mail corporativo (Zimbra) é usado no fluxo de verificação dos colaboradores. O envio é abstraído pela interface `IEmailService`.
+O fluxo de verificação dos colaboradores usa o envio de e-mail abstraído pela interface `IEmailService`. Durante o desenvolvimento, foi usada uma implementação via Gmail; a troca para o e-mail corporativo (Zimbra) depende apenas de uma nova implementação dessa interface no ambiente da empresa.
 
 ### Base de conhecimento
 
-A Lucia utiliza os procedimentos, FAQs, documentos e links oficiais do CITSmart como base para responder às dúvidas dos colaboradores, indicando a fonte consultada.
+O CITSmart é a fonte de procedimentos, FAQs, documentos e links oficiais que a Lucia usará para responder às dúvidas dos colaboradores, indicando a fonte consultada. A integração depende da liberação da API do CITSmart pela empresa.
 
 ### Agenda corporativa
 
-A Lucia identifica reuniões e compromissos do Outlook e do Teams e envia lembretes automáticos aos colaboradores, reduzindo esquecimentos e atrasos.
+Os lembretes automáticos de reuniões e compromissos do Outlook e do Teams usarão os dados da agenda corporativa. A integração depende do acesso às APIs da empresa (Microsoft 365).
 
 ### Telegram
 
@@ -222,12 +224,16 @@ A documentação da API pode ser acessada pelo Swagger, conforme a configuraçã
 - [x] Validar a integração real com a Meta Model API.
 - [x] Integrar o WhatsApp Cloud API.
 - [x] Implementar os webhooks de recebimento de mensagens.
-- [x] Integrar o e-mail corporativo (Zimbra).
-- [x] Integrar a base de conhecimento (CITSmart).
-- [x] Implementar os lembretes de reuniões do Outlook e do Teams.
 - [x] Aprimorar o fluxo de conversação e interpretação de intenções.
 - [x] Preparar a aplicação para execução com Docker.
-- [x] Realizar deploy e validação final.
+- [x] Validação final do escopo do desafio.
+
+### Integração com os sistemas da empresa (etapa da empresa)
+
+- [ ] Liberar o acesso à API do CITSmart para a base de conhecimento.
+- [ ] Integrar o e-mail corporativo (Zimbra).
+- [ ] Integrar a agenda do Outlook/Teams para os lembretes de reuniões.
+- [ ] Realizar o deploy no ambiente da empresa.
 
 ## Versionamento
 
