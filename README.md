@@ -8,11 +8,17 @@ A proposta é centralizar o atendimento e tornar a comunicação entre os colabo
 
 ## Status do projeto
 
-**Concluído.** Todas as etapas do escopo do desafio foram implementadas, e a integração com a inteligência artificial foi validada com a API real da Meta Model API.
+O backend, a autenticação por OTP, a persistência e os canais de comunicação já estão implementados no código. A ativação operacional dos serviços e a integração com a base de conhecimento ainda dependem da empresa.
 
-A conexão com os sistemas da empresa (CITSmart, Outlook/Teams e e-mail corporativo), para que a IA consulte dados, procedimentos e links internos, já estava prevista como etapa da empresa. Ela depende do acesso às APIs e aos ambientes corporativos. A solução está preparada para essas integrações por meio de interfaces na camada Application.
+| Situação | Itens |
+|---|---|
+| **Implementado no código** | Backend em C# com .NET 9 e ASP.NET Core; arquitetura em camadas; SQL Server com Entity Framework Core; cadastro de colaboradores, contatos e conversas; autenticação por e-mail corporativo com código OTP; integração com WhatsApp e Telegram; estrutura de integração com a Meta Model API (Muse Spark 1.3). |
+| **Pendente de implantação ou validação** | Configuração operacional da conta da empresa na Meta para o WhatsApp, incluindo o cartão/meio de pagamento; desenvolvimento e validação da integração com o CITSmartX; validação operacional da integração real com o serviço de IA; validação do provedor corporativo de e-mail. |
+| **Possibilidades futuras** | Integração com o Zimbra para avaliar consulta de e-mails e lembretes; outras integrações com sistemas corporativos, conforme a necessidade da empresa; expansão do público atendido para colaboradores dos ministérios. |
 
-> **Nota:** o código da integração com a IA e os prints dos testes com a API real estão na versão entregue à empresa junto com o projeto. Esta branch mantém a base da solução: cadastro de colaboradores, verificação por e-mail e WhatsApp, persistência e testes automatizados.
+> A implementação dos canais de comunicação no código não equivale à ativação operacional desses serviços pela empresa.
+
+> **Nota:** o código da integração com a IA está na versão entregue à empresa junto com o projeto. Esta branch mantém a base da solução: cadastro de colaboradores, verificação por e-mail e WhatsApp, Telegram, persistência e testes automatizados.
 
 ---
 
@@ -23,9 +29,8 @@ A conexão com os sistemas da empresa (CITSmart, Outlook/Teams e e-mail corporat
 - Automatizar etapas de identificação e validação de colaboradores.
 - Implementar autenticação por código de verificação enviado por e-mail corporativo.
 - Integrar um modelo de inteligência artificial para interpretação e geração de respostas.
-- Disponibilizar o atendimento pelo WhatsApp.
-- Preparar a consulta a procedimentos, FAQs e links oficiais da base de conhecimento (CITSmart).
-- Preparar o envio de lembretes automáticos de reuniões e compromissos do Outlook e do Teams.
+- Oferecer atendimento pelo WhatsApp e pelo Telegram.
+- Consultar procedimentos, FAQs e orientações oficiais da base de conhecimento do CITSmartX (integração a desenvolver).
 - Estruturar uma arquitetura escalável para futuras funcionalidades.
 
 ## Arquitetura
@@ -76,7 +81,7 @@ CentralITAssistant/
 - **HttpClient** — comunicação com serviços externos.
 - **HMAC-SHA256** — proteção dos códigos de verificação.
 - **Git e GitHub** — versionamento e gerenciamento do código.
-- **Docker** — containerização da aplicação.
+- **Docker** — previsto para a etapa de containerização.
 
 ## Inteligência artificial
 
@@ -92,7 +97,7 @@ A integração foi desenvolvida com:
 - Testes unitários utilizando um `HttpMessageHandler` simulado.
 - Teste de integração em ambiente real.
 
-**Status da integração:** concluída. A implementação foi coberta por testes unitários e validada com a API real; os prints dos testes foram entregues junto com o projeto.
+**Status da integração:** estrutura implementada e coberta por testes unitários. A validação operacional com a API real ainda precisa ser concluída.
 
 A chave de API não deve ser armazenada no repositório.
 
@@ -131,23 +136,25 @@ As alterações de estrutura do banco são controladas por migrations do Entity 
 
 ### WhatsApp
 
-O WhatsApp é o canal de atendimento da Lucia, integrado por meio da Meta WhatsApp Cloud API, com webhooks para o recebimento de mensagens. O número de cada colaborador é vinculado ao seu cadastro após a validação por código de verificação.
+A integração com a Meta WhatsApp Cloud API está implementada no código. O número de cada colaborador é vinculado ao seu cadastro após a validação por código de verificação.
 
-### E-mail corporativo
-
-O fluxo de verificação dos colaboradores usa o envio de e-mail abstraído pela interface `IEmailService`. Durante o desenvolvimento, foi usada uma implementação via Gmail; a troca para o e-mail corporativo (Zimbra) depende apenas de uma nova implementação dessa interface no ambiente da empresa.
-
-### Base de conhecimento
-
-O CITSmart é a fonte de procedimentos, FAQs, documentos e links oficiais que a Lucia usará para responder às dúvidas dos colaboradores, indicando a fonte consultada. A integração depende da liberação da API do CITSmart pela empresa.
-
-### Agenda corporativa
-
-Os lembretes automáticos de reuniões e compromissos do Outlook e do Teams usarão os dados da agenda corporativa. A integração depende do acesso às APIs da empresa (Microsoft 365).
+A ativação operacional depende da configuração da conta da empresa na Meta, incluindo o meio de pagamento.
 
 ### Telegram
 
-O Telegram foi utilizado temporariamente como alternativa para testes de fluxos durante o desenvolvimento.
+A integração com a Telegram Bot API está implementada no código e é utilizada como canal de comunicação e alternativa para testes.
+
+### E-mail corporativo
+
+O e-mail corporativo é utilizado no fluxo de validação de identidade por códigos OTP. O envio é abstraído pela interface `IEmailService`; o provedor corporativo ainda precisa ser validado operacionalmente.
+
+### Base de conhecimento (CITSmartX)
+
+O CITSmartX será a principal fonte de documentos, FAQs, procedimentos e orientações internas consultados pela Lucia. A integração ainda precisa ser desenvolvida e validada, assim como a qualidade e a disponibilidade da base corporativa.
+
+### Zimbra (possibilidade futura)
+
+Possível integração futura com a caixa de e-mail corporativa para avaliar funcionalidades de consulta de e-mails, comunicações, compromissos e lembretes.
 
 ## Testes automatizados
 
@@ -160,7 +167,7 @@ Os testes incluem:
 - Comportamento dos serviços.
 - Tratamento de respostas HTTP.
 - Testes da integração com o serviço de IA utilizando respostas simuladas.
-- Teste de integração real com a Meta Model API, executado com sucesso.
+- Teste opcional de integração real com a Meta Model API.
 
 Para executar a suíte de testes:
 
@@ -213,6 +220,8 @@ A documentação da API pode ser acessada pelo Swagger, conforme a configuraçã
 
 ## Etapas do projeto
 
+### Implementado
+
 - [x] Estrutura inicial da solução.
 - [x] Implementação das primeiras entidades do domínio.
 - [x] Criação dos testes automatizados iniciais.
@@ -221,19 +230,23 @@ A documentação da API pode ser acessada pelo Swagger, conforme a configuraçã
 - [x] Criação da abstração do serviço de inteligência artificial.
 - [x] Implementação da integração com a Meta Model API.
 - [x] Criação dos testes unitários da integração com IA.
-- [x] Validar a integração real com a Meta Model API.
-- [x] Integrar o WhatsApp Cloud API.
-- [x] Implementar os webhooks de recebimento de mensagens.
-- [x] Aprimorar o fluxo de conversação e interpretação de intenções.
-- [x] Preparar a aplicação para execução com Docker.
-- [x] Validação final do escopo do desafio.
+- [x] Integração com o WhatsApp Cloud API no código.
+- [x] Integração com o Telegram no código.
 
-### Integração com os sistemas da empresa (etapa da empresa)
+### Pendente de implantação ou validação
 
-- [ ] Liberar o acesso à API do CITSmart para a base de conhecimento.
-- [ ] Integrar o e-mail corporativo (Zimbra).
-- [ ] Integrar a agenda do Outlook/Teams para os lembretes de reuniões.
-- [ ] Realizar o deploy no ambiente da empresa.
+- [ ] Configurar a conta da empresa na Meta para o WhatsApp, incluindo o meio de pagamento.
+- [ ] Validar operacionalmente a integração real com a Meta Model API.
+- [ ] Desenvolver e validar a integração com o CITSmartX.
+- [ ] Validar o provedor corporativo de e-mail.
+- [ ] Preparar a aplicação para execução com Docker.
+- [ ] Realizar deploy e validação final.
+
+### Possibilidades futuras
+
+- [ ] Avaliar a integração com o Zimbra para consulta de e-mails e lembretes.
+- [ ] Outras integrações com sistemas corporativos, conforme a necessidade da empresa.
+- [ ] Expansão do público atendido para colaboradores dos ministérios.
 
 ## Versionamento
 
