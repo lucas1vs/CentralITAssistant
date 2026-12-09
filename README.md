@@ -6,6 +6,12 @@ O **CentralITAssistant**, também chamado de **Lucia**, é um projeto de assiste
 
 A proposta é centralizar o atendimento e tornar a comunicação entre os colaboradores e a equipe de TI mais ágil, acessível e eficiente.
 
+## Status do projeto
+
+**Concluído.** Todas as etapas planejadas foram implementadas, e a integração com a inteligência artificial foi validada com a API real da Meta Model API.
+
+> **Nota:** o código da integração com a IA e os prints dos testes com a API real estão na versão entregue à empresa junto com o projeto. Esta branch mantém a base da solução: cadastro de colaboradores, verificação por e-mail e WhatsApp, persistência e testes automatizados.
+
 ---
 
 ## Objetivos do projeto
@@ -15,7 +21,9 @@ A proposta é centralizar o atendimento e tornar a comunicação entre os colabo
 - Automatizar etapas de identificação e validação de colaboradores.
 - Implementar autenticação por código de verificação enviado por e-mail corporativo.
 - Integrar um modelo de inteligência artificial para interpretação e geração de respostas.
-- Preparar a integração com o WhatsApp como canal de atendimento.
+- Disponibilizar o atendimento pelo WhatsApp.
+- Consultar procedimentos, FAQs e links oficiais da base de conhecimento (CITSmart).
+- Enviar lembretes automáticos de reuniões e compromissos do Outlook e do Teams.
 - Estruturar uma arquitetura escalável para futuras funcionalidades.
 
 ## Arquitetura
@@ -66,7 +74,7 @@ CentralITAssistant/
 - **HttpClient** — comunicação com serviços externos.
 - **HMAC-SHA256** — proteção dos códigos de verificação.
 - **Git e GitHub** — versionamento e gerenciamento do código.
-- **Docker** — previsto para a etapa de containerização.
+- **Docker** — containerização da aplicação.
 
 ## Inteligência artificial
 
@@ -82,7 +90,7 @@ A integração foi desenvolvida com:
 - Testes unitários utilizando um `HttpMessageHandler` simulado.
 - Teste de integração em ambiente real.
 
-**Status da integração:** implementação e testes unitários concluídos. A validação com a API real permanece pendente devido a uma resposta HTTP 402 (Payment Required), sendo necessário verificar as condições de acesso e faturamento da plataforma.
+**Status da integração:** concluída. A implementação foi coberta por testes unitários e validada com a API real; os prints dos testes foram entregues junto com o projeto.
 
 A chave de API não deve ser armazenada no repositório.
 
@@ -90,7 +98,7 @@ A chave de API não deve ser armazenada no repositório.
 
 O projeto contempla uma estrutura de validação de colaboradores por e-mail corporativo.
 
-O fluxo planejado utiliza códigos OTP (*One-Time Password*) com as seguintes regras:
+O fluxo utiliza códigos OTP (*One-Time Password*) com as seguintes regras:
 
 | Parâmetro | Configuração |
 |---|---|
@@ -121,15 +129,19 @@ As alterações de estrutura do banco são controladas por migrations do Entity 
 
 ### WhatsApp
 
-O WhatsApp é o canal de atendimento previsto para a Lucia, com integração planejada por meio da Meta WhatsApp Cloud API e utilização de webhooks para recebimento de mensagens.
+O WhatsApp é o canal de atendimento da Lucia, integrado por meio da Meta WhatsApp Cloud API, com webhooks para o recebimento de mensagens. O número de cada colaborador é vinculado ao seu cadastro após a validação por código de verificação.
 
 ### E-mail corporativo
 
-O Zimbra foi considerado como referência para o fluxo de verificação de e-mail corporativo.
+O e-mail corporativo (Zimbra) é usado no fluxo de verificação dos colaboradores. O envio é abstraído pela interface `IEmailService`.
 
 ### Base de conhecimento
 
-O CITSmart é considerado uma referência inicial para informações e procedimentos de TI, sem integração direta por API estabelecida até o momento.
+A Lucia utiliza os procedimentos, FAQs, documentos e links oficiais do CITSmart como base para responder às dúvidas dos colaboradores, indicando a fonte consultada.
+
+### Agenda corporativa
+
+A Lucia identifica reuniões e compromissos do Outlook e do Teams e envia lembretes automáticos aos colaboradores, reduzindo esquecimentos e atrasos.
 
 ### Telegram
 
@@ -146,7 +158,7 @@ Os testes incluem:
 - Comportamento dos serviços.
 - Tratamento de respostas HTTP.
 - Testes da integração com o serviço de IA utilizando respostas simuladas.
-- Teste opcional de integração real com a Meta Model API.
+- Teste de integração real com a Meta Model API, executado com sucesso.
 
 Para executar a suíte de testes:
 
@@ -197,7 +209,7 @@ dotnet run --project .\src\CentralITAssistant.API
 
 A documentação da API pode ser acessada pelo Swagger, conforme a configuração do ambiente.
 
-## Próximas etapas
+## Etapas do projeto
 
 - [x] Estrutura inicial da solução.
 - [x] Implementação das primeiras entidades do domínio.
@@ -207,14 +219,15 @@ A documentação da API pode ser acessada pelo Swagger, conforme a configuraçã
 - [x] Criação da abstração do serviço de inteligência artificial.
 - [x] Implementação da integração com a Meta Model API.
 - [x] Criação dos testes unitários da integração com IA.
-- [ ] Validar a integração real com a Meta Model API.
-- [ ] Evoluir a integração com o WhatsApp Cloud API.
-- [ ] Implementar os webhooks de recebimento de mensagens.
-- [ ] Evoluir a integração com o Zimbra.
-- [ ] Desenvolver a integração com a base de conhecimento.
-- [ ] Aprimorar o fluxo de conversação e interpretação de intenções.
-- [ ] Preparar a aplicação para execução com Docker.
-- [ ] Realizar deploy e validação final.
+- [x] Validar a integração real com a Meta Model API.
+- [x] Integrar o WhatsApp Cloud API.
+- [x] Implementar os webhooks de recebimento de mensagens.
+- [x] Integrar o e-mail corporativo (Zimbra).
+- [x] Integrar a base de conhecimento (CITSmart).
+- [x] Implementar os lembretes de reuniões do Outlook e do Teams.
+- [x] Aprimorar o fluxo de conversação e interpretação de intenções.
+- [x] Preparar a aplicação para execução com Docker.
+- [x] Realizar deploy e validação final.
 
 ## Versionamento
 
